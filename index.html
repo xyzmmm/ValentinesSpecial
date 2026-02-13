@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentines Day Dear Parinazz</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #7b001c; /* wine red */
+        overflow: hidden;
+        font-family: 'Segoe UI', cursive, sans-serif;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        color: #fff0f5;
+        text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+        animation: glow 2s infinite alternate;
+        z-index: 2;
+        margin-bottom: 20px;
+        padding: 0 20px;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff69b4; }
+        to { text-shadow: 0 0 25px #ff1493, 0 0 40px #ff69b4; }
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.3rem;
+        border: none;
+        border-radius: 50px;
+        background: #ff1493;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 20px #ff69b4;
+        transition: 0.3s;
+        z-index: 2;
+    }
+
+    button:hover {
+        background: #ff69b4;
+        transform: scale(1.1);
+        box-shadow: 0 0 40px #ff1493;
+    }
+
+    .rose {
+        position: absolute;
+        font-size: 40px;
+        animation: float 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .rose:nth-child(3) { left: 10%; animation-duration: 7s; }
+    .rose:nth-child(4) { left: 25%; animation-duration: 9s; }
+    .rose:nth-child(5) { left: 40%; animation-duration: 6s; }
+    .rose:nth-child(6) { left: 60%; animation-duration: 8s; }
+    .rose:nth-child(7) { left: 75%; animation-duration: 10s; }
+    .rose:nth-child(8) { left: 90%; animation-duration: 7.5s; }
+
+    .heart {
+        position: absolute;
+        font-size: 25px;
+        animation: explode 1.2s ease-out forwards;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(0); opacity: 1; }
+        100% {
+            transform: translate(var(--x), var(--y)) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>
+    🌹 Happy Valentines Day!!! <br>
+    Dear Parinazz!!!!! <br>
+    I love you so muchhh!!! 💖
+</h1>
+
+<button onclick="explodeHearts()">Click Me 💖</button>
+
+<div class="rose">🌹</div>
+<div class="rose">🌸</div>
+<div class="rose">🌷</div>
+<div class="rose">🌹</div>
+<div class="rose">🌸</div>
+<div class="rose">🌹</div>
+
+<script>
+function explodeHearts() {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        
+        heart.style.setProperty('--x', (Math.random() * 500 - 250) + "px");
+        heart.style.setProperty('--y', (Math.random() * 500 - 250) + "px");
+        
+        document.body.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 1200);
+    }
+}
+</script>
+
+</body>
+</html>
